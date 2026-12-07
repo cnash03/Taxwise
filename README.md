@@ -55,7 +55,9 @@ On Windows or Linux, or if you're new to the project, follow [docs/SETUP.md](doc
 
 ## Run
 
-**Just want to try the App?** If you're not a developer, skip Docker, ingestion, the API and the keys. Install the .NET 10 SDK and the MAUI workload. On a Mac, also install Xcode (steps 1–3 above). On Windows, use the installer from https://dotnet.microsoft.com/download/dotnet/10.0 and run `dotnet workload install maui` in a terminal opened as Administrator ([docs/SETUP.md](docs/SETUP.md) §1). Then point the App at the deployed API by following [docs/DEPLOY.md §4](docs/DEPLOY.md#4-run-your-local-app-against-the-deployed-api).
+**Just want to try the App on a Mac?** Download `TaxWise.dmg` from the [latest release](https://github.com/cnash03/Taxwise/releases/latest), open it and drag TaxWise into Applications. It's already connected to the deployed API, so nothing else needs installing. The app isn't signed, so macOS blocks it the first time: open it once and click **Done**, then go to **System Settings → Privacy & Security** and click **Open Anyway** (on macOS 14 and older, right-click → **Open** also works).
+
+**On Windows, or want to build it yourself?** If you're not a developer, skip Docker, ingestion, the API and the keys. Install the .NET 10 SDK and the MAUI workload. On a Mac, also install Xcode (steps 1–3 above). On Windows, use the installer from https://dotnet.microsoft.com/download/dotnet/10.0 and run `dotnet workload install maui` in a terminal opened as Administrator ([docs/SETUP.md](docs/SETUP.md) §1). Then point the App at the deployed API by following [docs/DEPLOY.md §4](docs/DEPLOY.md#4-run-your-local-app-against-the-deployed-api).
 
 To run everything locally:
 
