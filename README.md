@@ -55,7 +55,7 @@ On Windows or Linux, or if you're new to the project, follow [docs/SETUP.md](doc
 
 ## Run
 
-**Just want to try the App?** If you're not a developer, skip Docker, ingestion, the API and the keys. Install the .NET 10 SDK, the MAUI workload and Xcode (steps 1–3 above), then point the App at the deployed API by following [docs/DEPLOY.md §4](docs/DEPLOY.md#4-run-your-local-app-against-the-deployed-api).
+**Just want to try the App?** If you're not a developer, skip Docker, ingestion, the API and the keys. Install the .NET 10 SDK and the MAUI workload. On a Mac, also install Xcode (steps 1–3 above). On Windows, use the installer from https://dotnet.microsoft.com/download/dotnet/10.0 and run `dotnet workload install maui` in a terminal opened as Administrator ([docs/SETUP.md](docs/SETUP.md) §1). Then point the App at the deployed API by following [docs/DEPLOY.md §4](docs/DEPLOY.md#4-run-your-local-app-against-the-deployed-api).
 
 To run everything locally:
 
@@ -63,7 +63,8 @@ To run everything locally:
 docker compose up -d                                         # Qdrant on :6333 (REST/dashboard) and :6334 (gRPC)
 dotnet run --project src/TaxWise.Ingestion -- --download --spot-check   # first time only: load the source documents into Qdrant (needs the keys)
 dotnet run --project src/TaxWise.Api --launch-profile http   # API on http://localhost:5080 (GET /health)
-dotnet build src/TaxWise.App -t:Run -f net10.0-maccatalyst   # desktop app (needs Xcode); green dot = API is up
+dotnet build src/TaxWise.App -t:Run -f net10.0-maccatalyst   # desktop app on macOS (needs Xcode); green dot = API is up
+dotnet build src/TaxWise.App -t:Run -f net10.0-windows10.0.19041.0   # desktop app on Windows
 ```
 
 The App reads `ApiBaseUrl` from `src/TaxWise.App/appsettings.json` (default `http://localhost:5080`).
